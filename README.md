@@ -139,7 +139,7 @@ All source data resides in [`dataset/`](dataset/) as 7 UTF-8 CSV files:
 
 ## 🧹 Data Cleaning & Transformation (Power Query M)
 
-Implemented in [`power_query/All_Queries.pq`](power_query/All_Queries.pq) and embedded in the TMDL partitions using the `DatasetFolderPath` parameter:
+Implemented directly in the semantic model's TMDL table partitions (`HDFC_Banking_Analytics.SemanticModel/definition/tables/*.tmdl`) using the `DatasetFolderPath` parameter:
 - **Header Promotion & Type Enforcement**: Promoted headers and enforced `Int64.Type`, `type date`, `Currency.Type`, and `type text` across all 7 tables.
 - **Text Trimming**: Applied `Text.Trim` on `DimBranch` attributes (`BranchID`, `BranchName`, `City`, `Zone`, `Region`).
 - **Derived Calendar Attributes (`DimDate`)**: Added `MonthShort`, `MonthYear` (`MMM yy`), `YearMonthSort` (`YYYYMM`), Indian April–March `FinancialYear` (`YYYY-YY`), and `FYQuarter` (`Q1`–`Q4`).
@@ -160,7 +160,7 @@ Defined in [`HDFC_Banking_Analytics.SemanticModel/definition/relationships.tmdl`
 
 # ◈ 06 — 24 DAX MEASURES OVERVIEW
 
-All 24 measures live in the dedicated `_Measures` table ([`_Measures.tmdl`](HDFC_Banking_Analytics.SemanticModel/definition/tables/_Measures.tmdl) & [`dax/DAX_Measures.dax`](dax/DAX_Measures.dax)):
+All 24 measures live in the dedicated `_Measures` table ([`_Measures.tmdl`](HDFC_Banking_Analytics.SemanticModel/definition/tables/_Measures.tmdl)):
 
 - **01_Deposits (9 measures)**: `Total Deposits (INR)`, `Total Deposits (Cr)`, `Total Deposits PY (Cr)`, `Deposit YoY Growth %`, `Deposit Target (INR)`, `Deposit Target (Cr)`, `Deposit Target PY (Cr)`, `Deposit Variance (Cr)`, `Target Achievement %`
 - **02_Loans (8 measures)**: `Total Outstanding Loan (INR)`, `Total Outstanding Loan (Cr)`, `Total Outstanding Loan PY (Cr)`, `Loan Book YoY Growth %`, `Active Loan Accounts`, `Total EMI Collection (INR)`, `Total EMI Collection (Cr)`, `Average EMI Amount (INR)`
@@ -193,7 +193,7 @@ DAX LAYER (_Measures) — 24 Time-Intelligence, KPI & Ranking Measures
 | **Microsoft Power BI Desktop (PBIP / PBIR / TMDL)** | Semantic modeling, report authoring, and interactive dashboards |
 | **Power Query (M)** | Data cleaning, transformation, and `DatasetFolderPath` parameterization |
 | **DAX** | 24 analytical measures and time-intelligence calculations |
-| **Custom Theme & Assets** | `theme/HDFC_Banking_Theme.json` and standardized PNG/SVG icons |
+| **Custom Theme & Assets** | Bundled inside `HDFC_Banking_Analytics.Report/StaticResources/RegisteredResources/` |
 | **GitHub** | Version control and PBIP project hosting |
 
 ---
@@ -220,13 +220,7 @@ HDFC-Banking-Analytics/
 │   ├── definition.pbism
 │   └── definition/
 ├── dataset/                                   # 7 source CSV files
-├── assets/                                    # Standardized PNG & SVG icons and HDFC logo assets
-├── dax/                                       # DAX_Measures.dax
-├── power_query/                               # All_Queries.pq
-├── theme/                                     # HDFC_Banking_Theme.json
-├── docs/                                      # POWER_BI_DESKTOP_SETUP.md
-├── Documentation/                             # HDFC_Banking_Analytics_Project_Report.pdf
-├── Output/                                    # Final rendered screenshots (PG-1.png, PG-2.png, PG-3.png)
+├── Screenshots/                               # Final rendered screenshots (PG-1.png, PG-2.png, PG-3.png)
 ├── .gitignore
 └── README.md
 ```
