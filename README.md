@@ -139,7 +139,7 @@ All source data resides in [`dataset/`](dataset/) as 7 UTF-8 CSV files:
 
 ## 🧹 Data Cleaning & Transformation (Power Query M)
 
-Implemented directly in the semantic model's TMDL table partitions (`HDFC_Banking_Analytics.SemanticModel/definition/tables/*.tmdl`) using the `DatasetFolderPath` parameter:
+Implemented in Power Query (M) inside `HDFC_Banking_Analytics.pbix` using the `DatasetFolderPath` parameter:
 - **Header Promotion & Type Enforcement**: Promoted headers and enforced `Int64.Type`, `type date`, `Currency.Type`, and `type text` across all 7 tables.
 - **Text Trimming**: Applied `Text.Trim` on `DimBranch` attributes (`BranchID`, `BranchName`, `City`, `Zone`, `Region`).
 - **Derived Calendar Attributes (`DimDate`)**: Added `MonthShort`, `MonthYear` (`MMM yy`), `YearMonthSort` (`YYYYMM`), Indian April–March `FinancialYear` (`YYYY-YY`), and `FYQuarter` (`Q1`–`Q4`).
@@ -148,7 +148,7 @@ Implemented directly in the semantic model's TMDL table partitions (`HDFC_Bankin
 
 ## 🧠 Star Schema Data Model (10 Active Relationships)
 
-Defined in [`HDFC_Banking_Analytics.SemanticModel/definition/relationships.tmdl`](HDFC_Banking_Analytics.SemanticModel/definition/relationships.tmdl) with **10 active single-direction (1-to-many) relationships**:
+Defined inside the semantic model with **10 active single-direction (1-to-many) relationships**:
 - `DimDate[DateKey]` → `FactTransactions[DateKey]`, `FactLoanRepayments[DateKey]`, `BranchDepositTargets[DateKey]`
 - `DimBranch[BranchID]` → `FactTransactions[BranchID]`, `FactLoanRepayments[BranchID]`, `BranchDepositTargets[BranchID]`
 - `DimProduct[ProductCode]` → `FactTransactions[ProductCode]`, `FactLoanRepayments[ProductCode]`
@@ -160,7 +160,7 @@ Defined in [`HDFC_Banking_Analytics.SemanticModel/definition/relationships.tmdl`
 
 # ◈ 06 — 24 DAX MEASURES OVERVIEW
 
-All 24 measures live in the dedicated `_Measures` table ([`_Measures.tmdl`](HDFC_Banking_Analytics.SemanticModel/definition/tables/_Measures.tmdl)):
+All 24 measures live in the dedicated `_Measures` table inside `HDFC_Banking_Analytics.pbix`:
 
 - **01_Deposits (9 measures)**: `Total Deposits (INR)`, `Total Deposits (Cr)`, `Total Deposits PY (Cr)`, `Deposit YoY Growth %`, `Deposit Target (INR)`, `Deposit Target (Cr)`, `Deposit Target PY (Cr)`, `Deposit Variance (Cr)`, `Target Achievement %`
 - **02_Loans (8 measures)**: `Total Outstanding Loan (INR)`, `Total Outstanding Loan (Cr)`, `Total Outstanding Loan PY (Cr)`, `Loan Book YoY Growth %`, `Active Loan Accounts`, `Total EMI Collection (INR)`, `Total EMI Collection (Cr)`, `Average EMI Amount (INR)`
@@ -193,7 +193,7 @@ DAX LAYER (_Measures) — 24 Time-Intelligence, KPI & Ranking Measures
 | **Microsoft Power BI Desktop (PBIP / PBIR / TMDL)** | Semantic modeling, report authoring, and interactive dashboards |
 | **Power Query (M)** | Data cleaning, transformation, and `DatasetFolderPath` parameterization |
 | **DAX** | 24 analytical measures and time-intelligence calculations |
-| **Custom Theme & Assets** | Bundled inside `HDFC_Banking_Analytics.Report/StaticResources/RegisteredResources/` |
+| **Custom Theme & Assets** | `assets/` and embedded inside `HDFC_Banking_Analytics.pbix` |
 | **GitHub** | Version control and PBIP project hosting |
 
 ---
@@ -211,40 +211,33 @@ DAX LAYER (_Measures) — 24 Time-Intelligence, KPI & Ranking Measures
 
 ```text
 HDFC-Banking-Analytics/
-├── HDFC_Banking_Analytics.pbip                # Main Power BI Project entry file
-├── HDFC_Banking_Analytics.Report/             # PBIR report definition, 3 pages, bookmarks & theme resources
-│   ├── definition.pbir
-│   ├── definition/
-│   └── StaticResources/RegisteredResources/
-├── HDFC_Banking_Analytics.SemanticModel/      # TMDL semantic model (8 tables, 10 relationships, 24 measures)
-│   ├── definition.pbism
-│   └── definition/
-├── dataset/                                   # 7 source CSV files
-├── Screenshots/                               # Final rendered screenshots (PG-1.png, PG-2.png, PG-3.png)
-├── .gitignore
+├── HDFC_Banking_Analytics.pbix   # Complete standalone Power BI report (data + model + 3 pages)
+├── dataset/                      # 7 source CSV files
+├── output/                       # Final rendered dashboard screenshots (PG-1.png, PG-2.png, PG-3.png)
+├── assets/                       # Dashboard icons and HDFC logo assets
 └── README.md
 ```
 
 ---
 
-# ◈ 10 — HOW TO OPEN THE PBIP PROJECT IN POWER BI DESKTOP
+# ◈ 10 — HOW TO DOWNLOAD, OPEN & REFRESH IN POWER BI DESKTOP
 
-> **Note:** This repository uses the modern **Power BI Project (`.pbip`)** format (`HDFC_Banking_Analytics.pbip` + `HDFC_Banking_Analytics.Report/` + `HDFC_Banking_Analytics.SemanticModel/`), not a pre-compiled `.pbix` binary.
+> **Note:** `HDFC_Banking_Analytics.pbix` already embeds the complete refreshed 7-table VertiPaq data model, all 24 DAX measures, and all 3 report pages, so it opens and displays all visuals immediately after download.
 
 1. **Clone or download the repository**:
    ```bash
    git clone https://github.com/chandkhimani/HDFC-Banking-Analytics.git
    cd HDFC-Banking-Analytics
    ```
-2. **Open the PBIP file**:
-   - Double-click **`HDFC_Banking_Analytics.pbip`** in **Microsoft Power BI Desktop** (ensure *Power BI Project (.pbip)* support is enabled if using an older build).
-3. **Update the local dataset folder path**:
-   - Go to **Home → Transform data → Edit parameters**.
-   - Set **`DatasetFolderPath`** to the local path of your `dataset` folder (for example, `C:\Users\<YourName>\...\HDFC-Banking-Analytics\dataset`) and click **OK**.
-4. **Refresh & Enable Maps**:
-   - Click **Home → Refresh** to load all 7 CSV files into the VertiPaq model.
-   - To render the Bing Maps on all 3 pages, enable **File → Options and settings → Options → Global → Security → Use Map and Filled Map visuals**.
-5. *(Optional)* Export a standalone `.pbix` anytime via **File → Save As → Power BI Report (`*.pbix`)**.
+   *(Or click **Code → Download ZIP** on GitHub and extract the folder.)*
+2. **Open the report**:
+   - Double-click **`HDFC_Banking_Analytics.pbix`** in **Microsoft Power BI Desktop**.
+   - All 3 pages (*Deposits vs Targets*, *Loan Portfolio*, *Branch Performance*) render immediately.
+3. **Optional — Refresh from local CSVs (`dataset/`)**:
+   - If you want to refresh the data from your local `dataset/` folder, go to **Home → Transform data → Edit parameters**.
+   - Update **`DatasetFolderPath`** to your local `...\HDFC-Banking-Analytics\dataset` folder path, click **OK**, and click **Home → Refresh**.
+4. **Enable Map Visuals (if disabled)**:
+   - Go to **File → Options and settings → Options → Global → Security** and enable **Use Map and Filled Map visuals**.
 
 ---
 
