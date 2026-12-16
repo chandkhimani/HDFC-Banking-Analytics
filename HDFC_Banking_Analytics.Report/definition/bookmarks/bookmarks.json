@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "name": "ClearFilters_P1"
+    },
+    {
+      "name": "ClearFilters_P2"
+    },
+    {
+      "name": "ClearFilters_P3"
+    }
+  ],
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json"
+}

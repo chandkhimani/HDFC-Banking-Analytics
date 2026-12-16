@@ -1,0 +1,136 @@
+table _Measures
+	lineageTag: 20000008-0000-4000-8000-000000000001
+
+	measure 'Total Deposits (INR)' = CALCULATE(SUM(FactTransactions[Amount]), FactTransactions[TransactionType] = "Deposit")
+		formatString: ₹ #,0
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000001
+
+	measure 'Total Deposits (Cr)' = DIVIDE([Total Deposits (INR)], 10000000, 0)
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000002
+
+	measure 'Total Deposits PY (Cr)' = CALCULATE([Total Deposits (Cr)], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000003
+
+	measure 'Deposit YoY Growth %' = DIVIDE([Total Deposits (Cr)] - [Total Deposits PY (Cr)], [Total Deposits PY (Cr)], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000004
+
+	measure 'Deposit Target (INR)' = SUM(BranchDepositTargets[DepositTarget])
+		formatString: ₹ #,0
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000005
+
+	measure 'Deposit Target (Cr)' = DIVIDE([Deposit Target (INR)], 10000000, 0)
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000006
+
+	measure 'Deposit Target PY (Cr)' = CALCULATE([Deposit Target (Cr)], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000007
+
+	measure 'Deposit Variance (Cr)' = [Total Deposits (Cr)] - [Deposit Target (Cr)]
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000008
+
+	measure 'Target Achievement %' = DIVIDE([Total Deposits (Cr)], [Deposit Target (Cr)], 0)
+		formatString: 0.00%
+		displayFolder: 01_Deposits
+		lineageTag: 30000001-0000-4000-8000-000000000009
+
+	measure 'Total Outstanding Loan (INR)' = SUM(FactLoanRepayments[OutstandingBalance])
+		formatString: ₹ #,0
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000001
+
+	measure 'Total Outstanding Loan (Cr)' = DIVIDE([Total Outstanding Loan (INR)], 10000000, 0)
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000002
+
+	measure 'Total Outstanding Loan PY (Cr)' = CALCULATE([Total Outstanding Loan (Cr)], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000003
+
+	measure 'Loan Book YoY Growth %' = DIVIDE([Total Outstanding Loan (Cr)] - [Total Outstanding Loan PY (Cr)], [Total Outstanding Loan PY (Cr)], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000004
+
+	measure 'Active Loan Accounts' = DISTINCTCOUNT(FactLoanRepayments[AccountID])
+		formatString: #,0
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000005
+
+	measure 'Total EMI Collection (INR)' = SUM(FactLoanRepayments[EMIAmount])
+		formatString: ₹ #,0
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000006
+
+	measure 'Total EMI Collection (Cr)' = DIVIDE([Total EMI Collection (INR)], 10000000, 0)
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000007
+
+	measure 'Average EMI Amount (INR)' = AVERAGE(FactLoanRepayments[EMIAmount])
+		formatString: ₹ #,0
+		displayFolder: 02_Loans
+		lineageTag: 30000002-0000-4000-8000-000000000008
+
+	measure 'Total Branches' = DISTINCTCOUNT(DimBranch[BranchID])
+		formatString: #,0
+		displayFolder: 03_Branch_Performance
+		lineageTag: 30000003-0000-4000-8000-000000000001
+
+	measure 'Total Transactions' = COUNTROWS(FactTransactions)
+		formatString: #,0
+		displayFolder: 03_Branch_Performance
+		lineageTag: 30000003-0000-4000-8000-000000000002
+
+	measure 'Total Transaction Volume (Cr)' = DIVIDE(SUM(FactTransactions[Amount]), 10000000, 0)
+		formatString: ₹ #,0.00 \C\r
+		displayFolder: 03_Branch_Performance
+		lineageTag: 30000003-0000-4000-8000-000000000003
+
+	measure 'Average Transaction Value (INR)' = AVERAGE(FactTransactions[Amount])
+		formatString: ₹ #,0
+		displayFolder: 03_Branch_Performance
+		lineageTag: 30000003-0000-4000-8000-000000000004
+
+	measure 'Branch Achievement Rank' = IF(HASONEVALUE(DimBranch[BranchName]), RANKX(ALLSELECTED(DimBranch[BranchName]), [Target Achievement %], , DESC, DENSE), BLANK())
+		formatString: 0
+		displayFolder: 03_Branch_Performance
+		lineageTag: 30000003-0000-4000-8000-000000000005
+
+	measure 'Top Performing Branch Name' = VAR TopBranch = TOPN(1, VALUES(DimBranch[BranchName]), [Target Achievement %], DESC) RETURN CONCATENATEX(TopBranch, DimBranch[BranchName], ", ")
+		displayFolder: 03_Branch_Performance
+		lineageTag: 30000003-0000-4000-8000-000000000006
+
+	measure 'Data As Of Date' = "Data as on: " & FORMAT(MAX(DimDate[Date]), "dd MMM yyyy")
+		displayFolder: 04_UI_Helpers
+		lineageTag: 30000004-0000-4000-8000-000000000001
+
+	column _Dummy
+		dataType: string
+		isHidden
+		lineageTag: 20000008-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: _Dummy
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table({"_Dummy"}, {{""}})
+				in
+				    Source
+

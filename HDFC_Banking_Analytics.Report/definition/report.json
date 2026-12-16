@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU06",
+      "reportVersionAtImport": {
+        "visual": "1.8.89",
+        "report": "2.0.89",
+        "page": "1.3.89"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "HDFC_Banking_Analytics_Theme9272959453515642.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "calendar_white.png",
+          "path": "calendar_white.png",
+          "type": "Image"
+        },
+        {
+          "name": "HDFC_Banking_Analytics_Theme9272959453515642.json",
+          "path": "HDFC_Banking_Analytics_Theme9272959453515642.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "hdfc_logo_mark.png",
+          "path": "hdfc_logo_mark.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_accounts.png",
+          "path": "icon_accounts.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_branch.png",
+          "path": "icon_branch.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_growth.png",
+          "path": "icon_growth.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_insights.png",
+          "path": "icon_insights.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_loan.png",
+          "path": "icon_loan.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_percent.png",
+          "path": "icon_percent.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_rupee.png",
+          "path": "icon_rupee.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_target.png",
+          "path": "icon_target.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_trophy.png",
+          "path": "icon_trophy.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_txn.png",
+          "path": "icon_txn.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_branch.png",
+          "path": "nav_branch.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_deposits.png",
+          "path": "nav_deposits.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_filter.png",
+          "path": "nav_filter.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav_loans.png",
+          "path": "nav_loans.png",
+          "type": "Image"
+        },
+        {
+          "name": "sidebar_building.png",
+          "path": "sidebar_building.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU06",
+          "path": "BaseThemes/CY24SU06.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useEnhancedTooltips": false,
+    "queryLimitOption": "None",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "linguisticSchemaSyncVersion": 2
+}

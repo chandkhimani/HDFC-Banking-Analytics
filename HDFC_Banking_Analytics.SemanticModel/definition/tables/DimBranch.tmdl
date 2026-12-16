@@ -1,0 +1,65 @@
+table DimBranch
+	lineageTag: 20000002-0000-4000-8000-000000000001
+
+	column BranchID
+		dataType: string
+		isKey
+		lineageTag: 20000002-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: BranchID
+
+	column BranchName
+		dataType: string
+		lineageTag: 20000002-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: BranchName
+
+	column City
+		dataType: string
+		lineageTag: 20000002-0000-4000-8000-000000000004
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column Zone
+		dataType: string
+		lineageTag: 20000002-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: Zone
+
+	column Region
+		dataType: string
+		lineageTag: 20000002-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: Region
+
+	hierarchy 'Branch Hierarchy'
+		lineageTag: 20000002-0000-4000-8000-000000000007
+
+		level Region
+			lineageTag: 20000002-0000-4000-8000-000000000008
+			column: Region
+
+		level Zone
+			lineageTag: 20000002-0000-4000-8000-000000000009
+			column: Zone
+
+		level City
+			lineageTag: 20000002-0000-4000-8000-000000000010
+			column: City
+
+		level BranchName
+			lineageTag: 20000002-0000-4000-8000-000000000011
+			column: BranchName
+
+	partition DimBranch = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DatasetFolderPath & "\DimBranch.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"BranchID", type text}, {"BranchName", type text}, {"City", type text}, {"Zone", type text}, {"Region", type text}}),
+				    Cleaned = Table.TransformColumns(Typed, {{"BranchID", Text.Trim, type text}, {"BranchName", Text.Trim, type text}, {"City", Text.Trim, type text}, {"Zone", Text.Trim, type text}, {"Region", Text.Trim, type text}})
+				in
+				    Cleaned
+

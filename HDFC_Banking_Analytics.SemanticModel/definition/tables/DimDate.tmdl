@@ -1,0 +1,101 @@
+table DimDate
+	lineageTag: 20000001-0000-4000-8000-000000000001
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 20000001-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 20000001-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 20000001-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 20000001-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 20000001-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: Month
+
+	column MonthName
+		dataType: string
+		lineageTag: 20000001-0000-4000-8000-000000000007
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+	column MonthShort
+		dataType: string
+		lineageTag: 20000001-0000-4000-8000-000000000008
+		summarizeBy: none
+		sourceColumn: MonthShort
+		sortByColumn: Month
+
+	column MonthYear
+		dataType: string
+		lineageTag: 20000001-0000-4000-8000-000000000009
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: YearMonthSort
+
+	column YearMonthSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 20000001-0000-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: YearMonthSort
+
+	column FinancialYear
+		dataType: string
+		lineageTag: 20000001-0000-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: FinancialYear
+
+	column FYQuarter
+		dataType: string
+		lineageTag: 20000001-0000-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: FYQuarter
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DatasetFolderPath & "\DimDate.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Month", Int64.Type}, {"MonthName", type text}}),
+				    AddMonthShort = Table.AddColumn(Typed, "MonthShort", each Date.ToText([Date], "MMM"), type text),
+				    AddMonthYear = Table.AddColumn(AddMonthShort, "MonthYear", each Date.ToText([Date], "MMM yy"), type text),
+				    AddYearMonthSort = Table.AddColumn(AddMonthYear, "YearMonthSort", each [Year] * 100 + [Month], Int64.Type),
+				    AddFinancialYear = Table.AddColumn(AddYearMonthSort, "FinancialYear", each
+				        let
+				            fyStart = if [Month] >= 4 then [Year] else [Year] - 1,
+				            fyEnd = Text.End(Text.From(fyStart + 1), 2)
+				        in
+				            Text.From(fyStart) & "-" & fyEnd, type text),
+				    AddFYQuarter = Table.AddColumn(AddFinancialYear, "FYQuarter", each if [Month] >= 4 and [Month] <= 6 then "Q1" else if [Month] >= 7 and [Month] <= 9 then "Q2" else if [Month] >= 10 and [Month] <= 12 then "Q3" else "Q4", type text)
+				in
+				    AddFYQuarter
+
