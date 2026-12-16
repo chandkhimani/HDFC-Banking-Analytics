@@ -1,19 +1,19 @@
-<div align="center">
+ <div align="center">
 
-<img width="262" height="148" alt="image" src="https://github.com/user-attachments/assets/0fadbf10-fa7a-46ef-ac84-76c506bcda58" />
+<img width="262" height="148" alt="HDFC Logo" src="https://github.com/user-attachments/assets/0fadbf10-fa7a-46ef-ac84-76c506bcda58" />
 
 # ✦ HDFC BANKING ANALYTICS ✦
 
 ### NEXT-GEN BANKING BUSINESS INTELLIGENCE
 
-**An Interactive Power BI Project (`PBIP / PBIR / TMDL`) | Data Analytics Project**
+**An Interactive Power BI Project | Data Analytics Project**
 
 ![Power BI](https://img.shields.io/badge/POWER%20BI-PBIP%20%2F%20TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![DAX](https://img.shields.io/badge/DAX-24%20MEASURES-0078D4?style=for-the-badge&logo=microsoft)
 ![Data Analytics](https://img.shields.io/badge/DATA-ANALYTICS-70071B?style=for-the-badge)
 ![Banking](https://img.shields.io/badge/DOMAIN-BANKING-FC5A0A?style=for-the-badge)
 
-**500 BRANCHES** &nbsp; ◆ &nbsp; **100K ACCOUNTS** &nbsp; ◆ &nbsp; **500K TRANSACTIONS** &nbsp; ◆ &nbsp; **150K LOAN REPAYMENTS**
+**500 BRANCHES** ◆ **100K ACCOUNTS** ◆ **500K TRANSACTIONS** ◆ **150K LOAN REPAYMENTS**
 
 *“Behind every financial number lies an opportunity to discover a meaningful insight.”*
 
@@ -23,45 +23,53 @@
 
 # ◈ 01 — PROJECT INTRODUCTION
 
-Modern retail banking generates high-volume transactional, deposit, and loan repayment data across hundreds of branches. **HDFC Banking Analytics** is an enterprise-grade, three-page Power BI Project (**PBIP / PBIR / TMDL**) modeled on HDFC Bank's visual identity (`#002B5B` Navy, `#ED1C24` / `#C8102E` Red, `#F4F6F9` Canvas Gray) over a clean **Star Schema** data model.
+Modern banking generates large volumes of transactional, deposit, and loan repayment data across multiple branches.
 
-It provides a consolidated analytical view of:
-- **Deposit Mobilization vs. Monthly Targets** across financial years, quarters, regions, zones, branches, and deposit products.
-- **Loan Portfolio Exposure & EMI Collections** across loan/credit products and branch hierarchies.
-- **Branch Network & Channel Performance** across 500 branches and 7 transaction types (`UPI`, `NEFT`, `RTGS`, `ATM`, `Deposit`, `EMI`, `Withdrawal`).
+**HDFC Banking Analytics** is a three-page Power BI Business Intelligence project designed to convert banking datasets into meaningful visual insights.
+
+The project follows a Star Schema data model and uses Power Query, DAX calculations, and interactive visualizations.
+
+### Project Highlights
+
+- Deposit Mobilization vs Monthly Targets.
+- Loan Portfolio and EMI Collections.
+- Branch Network and Transaction Performance.
+- Financial Year and Regional Analysis.
+- Interactive Filters and Dashboard Navigation.
 
 ---
 
 # ◈ 02 — PROJECT AT A GLANCE
 
-<div align="center">
-
 | PROJECT METRIC | VALUE |
-|:---:|:---:|
-| 🏦 Total Branches | **500** |
-| 👤 Total Accounts | **100,000** |
-| 💳 Transaction Records | **500,000** |
-| 📑 Loan Repayment Records | **150,000** |
-| 🎯 Monthly Branch Targets | **18,000** |
-| 📐 DAX Measures | **24** |
-| 🔗 Star Schema Relationships | **10** |
-| 📊 Report Pages | **03** |
-| 🗂️ CSV Datasets | **07** |
-| 📅 Data Coverage | **01 Jan 2023 – 31 Dec 2025** |
-
-</div>
+|---|---:|
+| Total Branches | **500** |
+| Total Accounts | **100,000** |
+| Transaction Records | **500,000** |
+| Loan Repayment Records | **150,000** |
+| Monthly Branch Targets | **18,000** |
+| DAX Measures | **24** |
+| Star Schema Relationships | **10** |
+| Report Pages | **03** |
+| CSV Datasets | **07** |
+| Data Coverage | **2023–2025** |
 
 ---
 
 # ◈ 03 — BUSINESS PROBLEM & OBJECTIVES
 
-Banking operations generate large volumes of financial and transactional data, but raw CSV extracts alone do not give branch managers and regional executives immediate visibility into performance.
+Banking operations generate large amounts of financial information. Raw CSV files alone do not provide an easy way to understand overall banking performance.
 
 ### Project Objectives
-- Centralize 7 banking CSV datasets (`DimDate`, `DimBranch`, `DimProduct`, `DimAccount`, `BranchDepositTargets`, `FactTransactions`, `FactLoanRepayments`) into an unambiguous **Star Schema**.
-- Clean, type-cast, and enrich operational data using **Power Query (M)**.
-- Build **24 reusable DAX measures** covering deposits, targets, YoY growth, loan exposure, EMI collections, and branch ranking.
-- Deliver an executive **3-page Power BI dashboard** with unified navigation, dropdown slicers, `Clear Filters` bookmarks, and drill-down matrices.
+
+- Centralize seven banking CSV datasets.
+- Clean and transform data using Power Query.
+- Create a Star Schema data model.
+- Develop 24 reusable DAX measures.
+- Analyze deposits and monthly targets.
+- Monitor loan portfolios and EMI collections.
+- Compare branch-level performance.
+- Build an interactive three-page dashboard.
 
 ---
 
@@ -69,199 +77,452 @@ Banking operations generate large volumes of financial and transactional data, b
 
 ## 🏦 PART A — DEPOSIT ANALYTICS
 
-<div align="center">
-
 ### PAGE 01 — DEPOSITS VS TARGETS
 
-<img width="482" height="276" alt="PG-1" src="https://github.com/user-attachments/assets/4f9f6e04-3757-41cb-a19b-ac9c323dc0d4" />
+<img width="100%" alt="Page 1 - Deposits vs Targets" src="https://github.com/user-attachments/assets/4f9f6e04-3757-41cb-a19b-ac9c323dc0d4" />
 
 *An analytical overview of banking deposits and target performance.*
 
-</div>
+**Interactive Slicers:**
+- Financial Year
+- Quarter
+- Month
+- Region
+- Zone
+- Branch
+- Product Type
 
-- **Slicers**: Financial Year, Quarter, Month, Region, Zone, Branch, Product Type + `Clear Filters` (`ClearFilters_P1`).
-- **KPIs**: Total Deposits (Cr), Deposit Target (Cr), Achievement %, YoY Deposit Growth.
-- **Visuals**: Actual Deposits vs Target (Monthly Clustered Column), Deposit Trend (`Year > Quarter > Month` Line Chart), Deposits by Product Type (Donut filtered to `Deposit` category), Geographic Deposit Distribution (`City` Map), Deposit Performance by Branch Hierarchy Matrix, and Key Insights.
+**KPIs:**
+- Total Deposits (Cr)
+- Deposit Target (Cr)
+- Achievement %
+- YoY Deposit Growth
+
+**Visualizations:**
+- Actual Deposits vs Target
+- Monthly Deposit Trend
+- Deposits by Product Type
+- Geographic Deposit Distribution
+- Branch Performance Matrix
+- Key Insights
 
 ---
 
 ## 💳 PART B — LOAN PORTFOLIO ANALYTICS
 
-<div align="center">
-
 ### PAGE 02 — LOAN PORTFOLIO
 
-<img width="578" height="327" alt="PG-2" src="https://github.com/user-attachments/assets/2f0ee902-7dc4-414e-b089-f5b96ce8ed78" />
+<img width="100%" alt="Page 2 - Loan Portfolio" src="https://github.com/user-attachments/assets/2f0ee902-7dc4-414e-b089-f5b96ce8ed78" />
 
 *An analytical view of the banking loan portfolio.*
 
-</div>
+**Interactive Slicers:**
+- Financial Year
+- Quarter
+- Region
+- Zone
+- Branch
+- Loan Product
 
-- **Slicers**: Financial Year, Quarter, Region, Zone, Branch, Loan Product + `Clear Filters` (`ClearFilters_P2`).
-- **KPIs**: Total Loan Book (Cr), Active Loan Accounts, EMI Collection (Cr), Average EMI Amount (INR).
-- **Visuals**: Loan Portfolio by Product (Treemap), Outstanding Loan Amount by Product (Bar), EMI Collection Trend (Line), Loan Exposure by Geography (Map), EMI Collection by Product (Donut), Loan Portfolio Matrix, and Key Insights.
+**KPIs:**
+- Total Loan Book (Cr)
+- Active Loan Accounts
+- EMI Collection (Cr)
+- Average EMI Amount (INR)
+
+**Visualizations:**
+- Loan Portfolio by Product
+- Outstanding Loan by Product
+- EMI Collection Trend
+- Loan Exposure by Geography
+- EMI Collection by Product
+- Loan Portfolio Matrix
+- Key Insights
 
 ---
 
 ## 📈 PART C — BRANCH PERFORMANCE ANALYTICS
 
-<div align="center">
-
 ### PAGE 03 — BRANCH PERFORMANCE
 
-<img width="577" height="327" alt="PG-3" src="https://github.com/user-attachments/assets/22dd42ca-505b-4dc5-84f7-4d8cc55e3e3e" />
+<img width="100%" alt="Page 3 - Branch Performance" src="https://github.com/user-attachments/assets/22dd42ca-505b-4dc5-84f7-4d8cc55e3e3e" />
 
 *An analytical overview of branch-level banking performance.*
 
-</div>
+**Interactive Slicers:**
+- Financial Year
+- Quarter
+- Region
+- Zone
+- City
+- Product
 
-- **Slicers**: Financial Year, Quarter, Region, Zone, City, Product + `Clear Filters` (`ClearFilters_P3`).
-- **KPIs**: Total Branches, Total Transactions, Avg Transaction Value (INR), Best Performing Branch.
-- **Visuals**: Branch Network Performance (Map), Transaction Volume by Branch Hierarchy (Bar), Transactions Trend (Line), Transaction Type Distribution (Donut), Zone Performance: Deposits vs Loans (Clustered Column), Branch Performance Scorecard (Matrix), and Key Insights.
+**KPIs:**
+- Total Branches
+- Total Transactions
+- Average Transaction Value
+- Best Performing Branch
 
----
-
-# ◈ 05 — DATASET, POWER QUERY & STAR SCHEMA
-
-## 🗂️ Dataset Description
-
-All source data resides in [`dataset/`](dataset/) as 7 UTF-8 CSV files:
-
-| File | Table Type | Rows | Key Columns |
-| :--- | :--- | ---: | :--- |
-| `DimDate.csv` | Dimension | 1,096 | `DateKey`, `Date` (`2023-01-01` to `2025-12-31`), `Year`, `Quarter`, `Month`, `MonthName` |
-| `DimBranch.csv` | Dimension | 500 | `BranchID` (`BR0001`–`BR0500`), `BranchName`, `City` (8 cities), `Zone` (5), `Region` (5) |
-| `DimProduct.csv` | Dimension | 10 | `ProductCode`, `ProductName` (`Savings`, `Current`, `Salary`, `Fixed Deposit`, `Home Loan`, `Personal Loan`, `Vehicle Loan`, `Education Loan`, `Business Loan`, `Credit Card`) |
-| `DimAccount.csv` | Dimension | 100,000 | `AccountID`, `BranchID`, `ProductCode`, `CustomerName` |
-| `BranchDepositTargets.csv` | Fact (Targets) | 18,000 | `BranchID`, `Year`, `Month`, `DepositTarget` (2023–2025) |
-| `FactTransactions.csv` | Fact | 500,000 | `TransactionID`, `DateKey`, `AccountID`, `BranchID`, `ProductCode`, `TransactionType`, `Amount` |
-| `FactLoanRepayments.csv` | Fact | 150,000 | `RepaymentID`, `DateKey`, `AccountID`, `BranchID`, `ProductCode`, `EMIAmount`, `OutstandingBalance` |
-
-## 🧹 Data Cleaning & Transformation (Power Query M)
-
-Implemented in Power Query (M) inside `HDFC_Banking_Analytics.pbix` using the `DatasetFolderPath` parameter:
-- **Header Promotion & Type Enforcement**: Promoted headers and enforced `Int64.Type`, `type date`, `Currency.Type`, and `type text` across all 7 tables.
-- **Text Trimming**: Applied `Text.Trim` on `DimBranch` attributes (`BranchID`, `BranchName`, `City`, `Zone`, `Region`).
-- **Derived Calendar Attributes (`DimDate`)**: Added `MonthShort`, `MonthYear` (`MMM yy`), `YearMonthSort` (`YYYYMM`), Indian April–March `FinancialYear` (`YYYY-YY`), and `FYQuarter` (`Q1`–`Q4`).
-- **Product Categorization (`DimProduct`)**: Added `ProductCategory` (`Deposit` vs. `Loan / Credit`) to enable deposit-only donut filtering on Page 1.
-- **Target Date Alignment (`BranchDepositTargets`)**: Computed `DateKey = [Year] * 10000 + [Month] * 100 + 1` to join monthly branch targets directly to `DimDate`.
-
-## 🧠 Star Schema Data Model (10 Active Relationships)
-
-Defined inside the semantic model with **10 active single-direction (1-to-many) relationships**:
-- `DimDate[DateKey]` → `FactTransactions[DateKey]`, `FactLoanRepayments[DateKey]`, `BranchDepositTargets[DateKey]`
-- `DimBranch[BranchID]` → `FactTransactions[BranchID]`, `FactLoanRepayments[BranchID]`, `BranchDepositTargets[BranchID]`
-- `DimProduct[ProductCode]` → `FactTransactions[ProductCode]`, `FactLoanRepayments[ProductCode]`
-- `DimAccount[AccountID]` → `FactTransactions[AccountID]`, `FactLoanRepayments[AccountID]`
-
-*(Connecting `DimBranch` and `DimProduct` directly to fact tables rather than chaining through `DimAccount` avoids ambiguous filter paths in VertiPaq.)*
+**Visualizations:**
+- Branch Network Performance
+- Transaction Volume by Branch
+- Transaction Trend
+- Transaction Type Distribution
+- Zone Performance: Deposits vs Loans
+- Branch Performance Scorecard
+- Key Insights
 
 ---
 
-# ◈ 06 — 24 DAX MEASURES OVERVIEW
+# ◈ 05 — DATASET ARCHITECTURE
 
-All 24 measures live in the dedicated `_Measures` table inside `HDFC_Banking_Analytics.pbix`:
+The project uses seven CSV datasets.
 
-- **01_Deposits (9 measures)**: `Total Deposits (INR)`, `Total Deposits (Cr)`, `Total Deposits PY (Cr)`, `Deposit YoY Growth %`, `Deposit Target (INR)`, `Deposit Target (Cr)`, `Deposit Target PY (Cr)`, `Deposit Variance (Cr)`, `Target Achievement %`
-- **02_Loans (8 measures)**: `Total Outstanding Loan (INR)`, `Total Outstanding Loan (Cr)`, `Total Outstanding Loan PY (Cr)`, `Loan Book YoY Growth %`, `Active Loan Accounts`, `Total EMI Collection (INR)`, `Total EMI Collection (Cr)`, `Average EMI Amount (INR)`
-- **03_Branch_Performance (6 measures)**: `Total Branches`, `Total Transactions`, `Total Transaction Volume (Cr)`, `Average Transaction Value (INR)`, `Branch Achievement Rank`, `Top Performing Branch Name`
-- **04_UI_Helpers (1 measure)**: `Data As Of Date`
+| DATASET FILE | TABLE TYPE | ROWS |
+|---|---|---:|
+| DimDate.csv | Dimension | 1,096 |
+| DimBranch.csv | Dimension | 500 |
+| DimProduct.csv | Dimension | 10 |
+| DimAccount.csv | Dimension | 100,000 |
+| BranchDepositTargets.csv | Fact / Targets | 18,000 |
+| FactTransactions.csv | Fact | 500,000 |
+| FactLoanRepayments.csv | Fact | 150,000 |
+
+### Data Coverage
+
+**Start Date:** 01 January 2023
+
+**End Date:** 31 December 2025
 
 ---
 
-# ◈ 07 — PROJECT WORKFLOW & TECHNOLOGY STACK
+# ◈ 06 — DATA CLEANING & TRANSFORMATION
+
+Data preparation was performed using **Power Query (M)**.
+
+### Data Cleaning Steps
+
+1. Promoted the first row as column headers.
+2. Applied appropriate data types.
+3. Used Text.Trim on branch attributes.
+4. Created additional calendar attributes.
+5. Derived Financial Year and FY Quarter.
+6. Added ProductCategory classification.
+7. Created DateKey for monthly deposit targets.
+
+### Important Transformations
+
+- Header Promotion
+- Data Type Enforcement
+- Text Trimming
+- Date and Calendar Preparation
+- Product Categorization
+- Target Date Alignment
+
+These transformations prepare the datasets for consistent reporting and analysis.
+
+---
+
+# ◈ 07 — STAR SCHEMA DATA MODEL
+
+The project uses a Star Schema with four dimension tables and three fact/target tables.
+
+### Dimension Tables
+
+- DimDate
+- DimBranch
+- DimProduct
+- DimAccount
+
+### Fact and Target Tables
+
+- FactTransactions
+- FactLoanRepayments
+- BranchDepositTargets
+
+### Model Relationships
+
+**10 Active Relationships:**
+
+- DimDate → FactTransactions
+- DimDate → FactLoanRepayments
+- DimDate → BranchDepositTargets
+- DimBranch → FactTransactions
+- DimBranch → FactLoanRepayments
+- DimBranch → BranchDepositTargets
+- DimProduct → FactTransactions
+- DimProduct → FactLoanRepayments
+- DimAccount → FactTransactions
+- DimAccount → FactLoanRepayments
+
+All relationships use single-direction filtering.
+
+---
+
+# ◈ 08 — 24 DAX MEASURES OVERVIEW
+
+All measures are organized in the dedicated `_Measures` table.
+
+### 01 — Deposits (9 Measures)
+
+- Total Deposits (INR)
+- Total Deposits (Cr)
+- Total Deposits PY (Cr)
+- Deposit YoY Growth %
+- Deposit Target (INR)
+- Deposit Target (Cr)
+- Deposit Target PY (Cr)
+- Deposit Variance (Cr)
+- Target Achievement %
+
+### 02 — Loans (8 Measures)
+
+- Total Outstanding Loan (INR)
+- Total Outstanding Loan (Cr)
+- Total Outstanding Loan PY (Cr)
+- Loan Book YoY Growth %
+- Active Loan Accounts
+- Total EMI Collection (INR)
+- Total EMI Collection (Cr)
+- Average EMI Amount (INR)
+
+### 03 — Branch Performance (6 Measures)
+
+- Total Branches
+- Total Transactions
+- Total Transaction Volume (Cr)
+- Average Transaction Value (INR)
+- Branch Achievement Rank
+- Top Performing Branch Name
+
+### 04 — UI Helpers (1 Measure)
+
+- Data As Of Date
+
+---
+
+# ◈ 09 — KEY BUSINESS INSIGHTS
+
+The project provides analytical visibility into:
+
+**01 — Deposit Performance**
+
+Deposit transactions aggregate to ₹1,777.43 Cr against ₹49,321.03 Cr in branch deposit targets.
+
+**02 — Deposit Growth**
+
+The documented overall YoY deposit growth is 49.85%.
+
+**03 — Deposit Product Distribution**
+
+Analyze Savings, Current, Salary, and Fixed Deposit products.
+
+**04 — Loan Portfolio**
+
+Analyze 150,000 loan repayment records across six loan/credit products.
+
+**05 — Branch Performance**
+
+Compare 500 branches and 500,000 transaction records.
+
+**06 — Transaction Channels**
+
+Explore UPI, NEFT, RTGS, ATM, Deposit, EMI, and Withdrawal.
+
+*Note: These are dataset-level project metrics; dashboard filters may change the displayed values.*
+
+---
+
+# ◈ 10 — PROJECT WORKFLOW & TECHNOLOGY STACK
+
+### End-to-End Analytics Pipeline
 
 ```text
-RAW BANKING DATA (7 CSVs in dataset/)
-        │
-        ▼
-POWER QUERY (M) — Type Casting, Trimming, FY & DateKey Derivation
-        │
-        ▼
-STAR SCHEMA (TMDL) — 4 Dimensions, 3 Fact/Target Tables, 10 Relationships
-        │
-        ▼
-DAX LAYER (_Measures) — 24 Time-Intelligence, KPI & Ranking Measures
-        │
-        ├──► Page 1: Deposits vs Targets
-        ├──► Page 2: Loan Portfolio
-        └──► Page 3: Branch Performance
+RAW BANKING DATA
+       |
+       ▼
+7 CSV DATASETS
+       |
+       ▼
+POWER QUERY (M)
+Data Cleaning & Transformation
+       |
+       ▼
+STAR SCHEMA
+4 Dimensions + 3 Fact/Target Tables
+       |
+       ▼
+DAX MEASURES
+24 Analytical Calculations
+       |
+       ▼
+POWER BI DASHBOARDS
+       |
+       ├── Deposits vs Targets
+       ├── Loan Portfolio
+       └── Branch Performance
+       |
+       ▼
+BUSINESS INSIGHTS
 ```
 
+### Technology Stack
+
 | TECHNOLOGY | APPLICATION |
-| :--- | :--- |
-| **Microsoft Power BI Desktop (PBIP / PBIR / TMDL)** | Semantic modeling, report authoring, and interactive dashboards |
-| **Power Query (M)** | Data cleaning, transformation, and `DatasetFolderPath` parameterization |
-| **DAX** | 24 analytical measures and time-intelligence calculations |
-| **Custom Theme & Assets** | `assets/` and embedded inside `HDFC_Banking_Analytics.pbix` |
-| **GitHub** | Version control and PBIP project hosting |
+|---|---|
+| Microsoft Power BI Desktop | Dashboard Development |
+| Power Query (M) | Data Cleaning and Transformation |
+| DAX | Analytical Calculations |
+| Star Schema | Data Modeling |
+| CSV | Source Datasets |
+| GitHub | Version Control and Project Hosting |
 
 ---
 
-# ◈ 08 — KEY BUSINESS INSIGHTS
-
-- Across the 2023–2025 dataset, deposit transactions (`FactTransactions[TransactionType] = "Deposit"`) aggregate to **₹ 1,777.43 Cr** against **₹ 49,321.03 Cr** in branch deposit targets (`3.60%` overall achievement, `49.85%` YoY deposit growth).
-- Deposit product distribution on Page 1 isolates **Savings**, **Current**, **Salary**, and **Fixed Deposit** accounts (excluding non-deposit loan/credit products via visual-level filtering).
-- Loan portfolio analytics cover **150,000 repayment records** across 6 loan/credit products (`Home Loan`, `Personal Loan`, `Vehicle Loan`, `Education Loan`, `Business Loan`, `Credit Card`).
-- Branch performance tracks **500 branches** and **500,000 transactions** across 7 channels (`UPI`, `NEFT`, `RTGS`, `ATM`, `Deposit`, `EMI`, `Withdrawal`).
-
----
-
-# ◈ 09 — PROJECT STRUCTURE
+# ◈ 11 — PROJECT STRUCTURE
 
 ```text
 HDFC-Banking-Analytics/
-├── HDFC_Banking_Analytics.pbix   # Complete standalone Power BI report (data + model + 3 pages)
-├── dataset/                      # 7 source CSV files
-├── output/                       # Final rendered dashboard screenshots (PG-1.png, PG-2.png, PG-3.png)
-├── assets/                       # Dashboard icons and HDFC logo assets
+│
+├── HDFC_Banking_Analytics.pbix
+│
+├── dataset/
+│   ├── DimDate.csv
+│   ├── DimBranch.csv
+│   ├── DimProduct.csv
+│   ├── DimAccount.csv
+│   ├── BranchDepositTargets.csv
+│   ├── FactTransactions.csv
+│   └── FactLoanRepayments.csv
+│
+├── output/
+│   ├── PG-1.png
+│   ├── PG-2.png
+│   └── PG-3.png
+│
+├── assets/
+│   └── Dashboard icons and logo assets
+│
 └── README.md
 ```
 
 ---
 
-# ◈ 10 — HOW TO DOWNLOAD, OPEN & REFRESH IN POWER BI DESKTOP
+# ◈ 12 — HOW TO DOWNLOAD & OPEN THE PROJECT
 
-> **Note:** `HDFC_Banking_Analytics.pbix` already embeds the complete refreshed 7-table VertiPaq data model, all 24 DAX measures, and all 3 report pages, so it opens and displays all visuals immediately after download.
+### Step 01 — Download Repository
 
-1. **Clone or download the repository**:
-   ```bash
-   git clone https://github.com/chandkhimani/HDFC-Banking-Analytics.git
-   cd HDFC-Banking-Analytics
-   ```
-   *(Or click **Code → Download ZIP** on GitHub and extract the folder.)*
-2. **Open the report**:
-   - Double-click **`HDFC_Banking_Analytics.pbix`** in **Microsoft Power BI Desktop**.
-   - All 3 pages (*Deposits vs Targets*, *Loan Portfolio*, *Branch Performance*) render immediately.
-3. **Optional — Refresh from local CSVs (`dataset/`)**:
-   - If you want to refresh the data from your local `dataset/` folder, go to **Home → Transform data → Edit parameters**.
-   - Update **`DatasetFolderPath`** to your local `...\HDFC-Banking-Analytics\dataset` folder path, click **OK**, and click **Home → Refresh**.
-4. **Enable Map Visuals (if disabled)**:
-   - Go to **File → Options and settings → Options → Global → Security** and enable **Use Map and Filled Map visuals**.
+Visit the GitHub repository:
+
+https://github.com/chandkhimani/HDFC-Banking-Analytics
+
+Click **Code → Download ZIP**.
+
+### Step 02 — Extract Files
+
+Extract the downloaded ZIP folder.
+
+### Step 03 — Open Power BI Report
+
+Open:
+
+`HDFC_Banking_Analytics.pbix`
+
+using Microsoft Power BI Desktop.
+
+### Step 04 — Explore Dashboard
+
+Navigate through all three report pages:
+
+- Deposits vs Targets
+- Loan Portfolio
+- Branch Performance
+
+### Step 05 — Optional Data Refresh
+
+To refresh from the included CSV datasets:
+
+1. Open Home → Transform Data.
+2. Select Edit Parameters.
+3. Update `DatasetFolderPath` to the extracted `dataset` folder.
+4. Apply the changes.
+5. Select Refresh.
+
+**Note:** The PBIX contains the embedded data model and report pages. A local CSV path update is required only when refreshing from the downloaded CSV files.
+
+### Step 06 — Map Visuals
+
+If map visuals are disabled, check:
+
+File → Options and Settings → Options → Global → Security.
+
+Enable Map and Filled Map visuals if required.
 
 ---
 
-# ◈ 11 — CONCLUSION & FUTURE SCOPE
-
-### Conclusion
-The **HDFC Banking Analytics** PBIP project delivers a clean, modular, and visually consistent Star Schema BI solution with 24 DAX measures, Power Query ETL, and 3 executive dashboard pages adhering to HDFC branding.
-
-### Future Scope
-- Integrate **Loan Status / NPA Flag** and **Branch Type** (`Metro`, `Retail`, `Semi-Urban`, `Rural`) tables into the warehouse schema.
-- Configure **Incremental Refresh** and **Row-Level Security (RLS)** by `Region` / `Zone` in Power BI Service.
-- Automate scheduled refreshes via an On-Premises Data Gateway.
-
----
-
-# ◈ 12 — SKILLS DEMONSTRATED & DEVELOPER DETAILS
+# ◈ 13 — PROJECT DEMONSTRATION
 
 <div align="center">
 
-![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20DASHBOARD-F2C811?style=flat-square&logo=powerbi&logoColor=black)
-![Data Cleaning](https://img.shields.io/badge/DATA-CLEANING-0078D4?style=flat-square)
-![DAX](https://img.shields.io/badge/DAX-CALCULATIONS-70071B?style=flat-square)
-![Data Modeling](https://img.shields.io/badge/DATA-MODELING-4CAF50?style=flat-square)
-![Visualization](https://img.shields.io/badge/DATA-VISUALIZATION-FC5A0A?style=flat-square)
+## 🎬 WATCH THE DASHBOARD IN ACTION
+
+**Explore the complete HDFC Banking Analytics project presentation.**
+
+https://drive.google.com/file/d/1x7O8BFsIJLQXo1gEF6droFNIFlcMGbAG/view?usp=sharing
+
+**Video Duration:** 12–13 Minutes
+
+**Project:** HDFC Banking Analytics
+
+**Tool:** Microsoft Power BI Desktop
+
+*Discover the project workflow, dataset preparation, data modeling, DAX measures, and all three interactive dashboard pages.*
+
+</div>
+
+---
+
+# ◈ 14 — CONCLUSION & FUTURE SCOPE
+
+### Conclusion
+
+The HDFC Banking Analytics project demonstrates how raw banking datasets can be transformed into meaningful business intelligence using Power BI.
+
+The project combines data preparation, Star Schema modeling, DAX calculations, and interactive dashboard development.
+
+It provides a consolidated view of deposit performance, loan portfolios, and branch-level operations.
+
+### Future Scope
+
+- Add Loan Status and NPA analysis.
+- Introduce customer segmentation.
+- Implement Row-Level Security.
+- Configure Incremental Refresh.
+- Automate scheduled data refresh.
+- Extend analytical capabilities with additional datasets.
+
+---
+
+# ◈ 15 — SKILLS DEMONSTRATED
+
+- Data Analytics
+- Power BI Dashboard Development
+- Power Query
+- DAX Calculations
+- Data Cleaning
+- Data Transformation
+- Star Schema Modeling
+- Data Relationships
+- KPI Development
+- Interactive Data Visualization
+- Business Intelligence
+- GitHub Version Control
+
+---
+
+# ◈ 16 — ABOUT THE DEVELOPER
+
+<div align="center">
 
 ## 👩‍💻 CHAND KHIMANI
 
@@ -269,19 +530,26 @@ The **HDFC Banking Analytics** PBIP project delivers a clean, modular, and visua
 
 **Data Analytics | Power BI | Business Intelligence**
 
-**Academic Mentor:** Mr. Girish Gondaliya  
-**Project:** HDFC Banking Analytics Dashboard (`PBIP`)  
+Currently exploring Data Analytics and developing practical projects to strengthen my knowledge of data visualization, analytical thinking, and business intelligence.
+
+**Academic Mentor:** Mr. Girish Gondaliya
+
+**Project:** HDFC Banking Analytics Dashboard
+
 **Location:** India
 
 </div>
 
 ---
 
-# ◈ 13 — ACKNOWLEDGEMENTS
+# ◈ 17 — ACKNOWLEDGEMENTS
 
 I would like to express my sincere gratitude to **Mr. Girish Gondaliya** for his valuable guidance, encouragement, and support throughout this project.
 
+I am also thankful to the learning resources and communities that helped me strengthen my understanding of Power BI and Data Analytics.
+
 ### Learning Resources
+
 - [Microsoft Power BI Documentation](https://learn.microsoft.com/en-us/power-bi/)
 - [Microsoft DAX Documentation](https://learn.microsoft.com/en-us/dax/)
 - [Power BI Learning](https://learn.microsoft.com/en-us/training/powerplatform/power-bi)
@@ -308,6 +576,6 @@ I would like to express my sincere gratitude to **Mr. Girish Gondaliya** for his
 
 *Thank you for taking the time to explore my work!*
 
-<sub>HDFC BANKING ANALYTICS | POWER BI PROJECT (PBIP)</sub>
+<sub>HDFC BANKING ANALYTICS | POWER BI PROJECT</sub>
 
 </div>
