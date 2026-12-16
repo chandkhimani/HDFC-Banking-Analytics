@@ -145,7 +145,7 @@ Banking operations generate large amounts of financial information. Raw CSV file
 
 ### PAGE 03 — BRANCH PERFORMANCE
 
-<img width="100%" alt="Page 3 - Branch Performance" src="https://github.com/user-attachments/assets/22dd42ca-505b-4dc5-84f7-4d8cc55e3e3e" />
+<img width="100%" alt="Page 3 - Branch Performance" src="https://github.com/user-attachments/assets/a463855e-b25c-4ba2-b7fa-60359027e564" />
 
 *An analytical overview of branch-level banking performance.*
 
